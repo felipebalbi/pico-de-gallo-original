@@ -58,12 +58,7 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [
-        [
-          "lib_footprint_mismatch|25000000|15962500|3fa46f3f-4a56-4f0d-9f2b-6815f7fe035e|00000000-0000-0000-0000-000000000000",
-          "It has always been there, didn't cause any issues."
-        ]
-      ],
+      "drc_exclusions": [],
       "meta": {
         "version": 2
       },
@@ -476,7 +471,7 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.2,
+        "clearance": 0.1524,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -487,38 +482,30 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "track_width": 0.1524,
+        "via_diameter": 0.1524,
+        "via_drill": 0.1016,
         "wire_width": 6
       },
       {
-        "clearance": 0.4,
-        "diff_pair_gap": 0.25,
-        "diff_pair_width": 0.2,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
+        "clearance": 0.1524,
         "name": "PWR",
         "pcb_color": "rgb(255, 127, 79)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.4,
-        "via_diameter": 0.6,
-        "via_drill": 0.3
+        "track_width": 0.4572,
+        "via_diameter": 0.508,
+        "via_drill": 0.2032
       },
       {
-        "clearance": 0.4,
-        "diff_pair_gap": 0.25,
-        "diff_pair_width": 0.2,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
+        "clearance": 0.1524,
         "name": "SIGNAL",
         "pcb_color": "rgb(152, 191, 255)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.3,
-        "via_diameter": 0.6,
-        "via_drill": 0.3
+        "track_width": 0.254,
+        "via_diameter": 0.508,
+        "via_drill": 0.1016
       }
     ],
     "meta": {
@@ -678,6 +665,6 @@
     "AUTHOR": "Felipe Balbi",
     "COMPANY": "Open Device Partnership",
     "PROJECT": "Pico de Gallo",
-    "REVISION": "0.2"
+    "REVISION": "2"
   }
 }
