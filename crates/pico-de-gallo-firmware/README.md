@@ -15,11 +15,14 @@ $ cargo build --release --manifest-path crates/pico-de-gallo-firmware/Cargo.toml
 Convert the ELF to UF2 and copy to the Pico 2 in BOOTSEL mode:
 
 ```console
-$ picotool uf2 convert target/thumbv8m.main-none-eabihf/release/pico-de-gallo-firmware -t elf firmware.uf2
-$ picotool load firmware.uf2
+$ cargo install elf2uf2-rs
+$ elf2uf2-rs convert --family rp2350-arm-ns target/thumbv8m.main-none-eabihf/release/pico-de-gallo-firmware firmware.uf2
 ```
 
-Or simply drag `firmware.uf2` onto the `RP2350` USB mass storage drive.
+Then drag `firmware.uf2` onto the `RP2350` USB mass storage drive (or
+use `elf2uf2-rs deploy --family rp2350-arm-ns ...` to flash an
+attached board directly). The `rp2350-arm-ns` family selects the
+non-secure Cortex-M33 image; TrustZone is not enabled.
 
 ## Peripheral Mapping
 

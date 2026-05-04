@@ -37,16 +37,6 @@ jobs:
             feature-flags: "--no-default-features --features hw-rev2"
 
     steps:
-      - name: Download pico-sdk-tools
-        run: |
-          curl -L -o picotool.tar.gz https://github.com/raspberrypi/pico-sdk-tools/releases/download/v2.2.0-2/picotool-2.2.0-a4-x86_64-lin.tar.gz
-
-      - name: Install pico-sdk-tools
-        run: |
-          tar -vzxf picotool.tar.gz -C $HOME
-          chmod +x $HOME/picotool/picotool
-          echo "$HOME/picotool" >> $GITHUB_PATH
-
       - name: Checkout repository
         uses: actions/checkout@v6
 
@@ -56,12 +46,17 @@ jobs:
       - name: rustup target add thumbv8m.main-none-eabihf
         run: rustup target add thumbv8m.main-none-eabihf
 
+      - name: Install elf2uf2-rs
+        uses: taiki-e/install-action@v2
+        with:
+          tool: elf2uf2-rs
+
       - name: Build firmware (${{ matrix.hw-rev }})
         run: cargo build --release --manifest-path crates/pico-de-gallo-firmware/Cargo.toml --target thumbv8m.main-none-eabihf ${{ matrix.feature-flags }}
 
       - name: Generate uf2
         run: |
-          picotool uf2 convert crates/pico-de-gallo-firmware/target/thumbv8m.main-none-eabihf/release/pico-de-gallo-firmware -t elf firmware-${{ matrix.hw-rev }}.uf2
+          elf2uf2-rs convert --family rp2350-arm-ns crates/pico-de-gallo-firmware/target/thumbv8m.main-none-eabihf/release/pico-de-gallo-firmware firmware-${{ matrix.hw-rev }}.uf2
 
       - name: Upload uf2 to release
         uses: svenstaro/upload-release-action@v2

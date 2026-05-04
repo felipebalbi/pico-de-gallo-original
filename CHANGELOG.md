@@ -49,6 +49,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **ci/firmware**: `release-firmware.yml` now generates the `.uf2`
+  with [`elf2uf2-rs`](https://github.com/JoNil/elf2uf2-rs) (installed
+  via `taiki-e/install-action`) instead of downloading `picotool`
+  from the `pico-sdk-tools` release tarball. The conversion uses
+  `--family rp2350-arm-ns` (non-secure Cortex-M33; TrustZone is not
+  enabled). Output artifact names (`firmware-{rev1,rev2}.uf2` and
+  `pico-de-gallo-firmware-{rev1,rev2}` ELF) are unchanged.
 - **firmware/release**: Renamed firmware crate package from
   `pico-de-gallo-fw` to `pico-de-gallo-firmware` (matches the
   directory name). The release ELF asset uploaded by
