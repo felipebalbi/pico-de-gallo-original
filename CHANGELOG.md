@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] — 2026-05-04
+
+**Crate versions:** internal 0.5.0, lib 0.5.0, hal 0.5.0, ffi 0.6.0, app 0.6.0, firmware 0.9.0, pyco 0.2.0
+
+### Breaking Changes
+
+- **internal**: `UartGetConfigurationResponse` changed from
+  `UartConfigurationInfo` to `Result<UartConfigurationInfo,
+  UartError>`. `AdcGetConfigurationResponse` changed from
+  `AdcConfigurationInfo` to `Result<AdcConfigurationInfo, AdcError>`.
+  Wire protocol is **not** backward compatible — firmware and host
+  must be upgraded together.
+- **internal**: `Unsupported` variant added to `UartError`,
+  `AdcError`, and `OneWireError` for endpoints not available on the
+  current hardware revision. These are non-`#[non_exhaustive]` enums,
+  so consumers matching exhaustively will need to add the new arm.
+- **lib**: `uart_get_config()` now returns
+  `PicoDeGalloError<UartError>` (was `PicoDeGalloError<Infallible>`).
+  `adc_get_config()` now returns `PicoDeGalloError<AdcError>` (was
+  `PicoDeGalloError<Infallible>`).
+
 ### Added
 
 - **hardware**: v1.1 landing board — single keyed 2×12 (0.1″ pitch)
@@ -63,12 +84,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `pico-de-gallo-firmware-{rev1,rev2}` (was
   `pico-de-gallo-fw-{rev1,rev2}`). The `firmware-{rev1,rev2}.uf2`
   artifact name is unchanged.
-- **internal**: `UartGetConfigurationResponse` changed from `UartConfigurationInfo`
-  to `Result<UartConfigurationInfo, UartError>`. `AdcGetConfigurationResponse`
-  changed from `AdcConfigurationInfo` to `Result<AdcConfigurationInfo, AdcError>`.
-- **lib**: `uart_get_config()` now returns `PicoDeGalloError<UartError>` (was
-  `PicoDeGalloError<Infallible>`). `adc_get_config()` now returns
-  `PicoDeGalloError<AdcError>` (was `PicoDeGalloError<Infallible>`).
 
 ## [0.8.0] — 2026-04-22
 
@@ -332,7 +347,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/OpenDevicePartnership/pico-de-gallo/compare/firmware-v0.8.0...HEAD
+[Unreleased]: https://github.com/OpenDevicePartnership/pico-de-gallo/compare/firmware-v0.9.0...HEAD
+[0.9.0]: https://github.com/OpenDevicePartnership/pico-de-gallo/compare/firmware-v0.8.0...firmware-v0.9.0
 [0.8.0]: https://github.com/OpenDevicePartnership/pico-de-gallo/compare/firmware-v0.7.0...firmware-v0.8.0
 [0.7.0]: https://github.com/OpenDevicePartnership/pico-de-gallo/compare/firmware-v0.6.0...firmware-v0.7.0
 [firmware-v0.6.0]: https://github.com/OpenDevicePartnership/pico-de-gallo/releases/tag/firmware-v0.6.0
